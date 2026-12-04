@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom spa-inspired colors */
+:root {
+  --background: 30 40% 98%;
+  --foreground: 20 20% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 20% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 20% 15%;
+  --primary: 14 85% 55%; /* Warm spa gold */
+  --primary-foreground: 30 40% 98%;
+  --secondary: 145 30% 55%; /* Soft sage green */
+  --secondary-foreground: 30 40% 98%;
+  --muted: 45 15% 95%;
+  --muted-foreground: 20 15% 55%;
+  --accent: 39 100% 50%; /* Subtle gold accent */
+  --accent-foreground: 30 40% 98%;
+  --warning: 45 90% 55%;
+  --destructive: 0 84% 60%;
+}
+
+/* Custom spa styling */
+.spa-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spa-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.btn-spa-primary {
+  background: linear-gradient(135deg, hsl(14, 85%, 55%), hsl(39, 100%, 50%));
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-spa-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(21, 184, 169, 0.4);
+}
+
+.btn-spa-secondary {
+  background: white;
+  color: hsl(14, 85%, 55%);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 2px solid hsl(14, 85%, 55%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-spa-secondary:hover {
+  background: hsl(14, 85%, 55%);
+  color: white;
+}
+
+.spa-input {
+  background: white;
+  border: 1px solid hsl(var(--muted) / 0.5);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spa-input:focus {
+  outline: none;
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Hero background pattern */
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8d5b7' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Image overlay gradient */
+.image-overlay {
+  position: relative;
+}
+
+.image-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.6), hsl(var(--secondary) / 0.4));
+  pointer-events: none;
+}
