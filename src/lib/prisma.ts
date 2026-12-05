@@ -1,5 +1,4 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -9,6 +8,9 @@ let prismaInstance: PrismaClient | undefined;
 
 // Check if we're in a build/analysis phase (no actual database needed)
 const isBuildPhase = !process.env.DATABASE_URL || process.env.NEXT_PHASE === "phase-production-build";
+
+// Check if we're in a server environment (not client/browser)
+const isServer = typeof window === "undefined";
 
 function getPrismaClient(): PrismaClient {
   if (prismaInstance) return prismaInstance;
@@ -77,15 +79,29 @@ function getPrismaClient(): PrismaClient {
     return stub;
   }
 
-  // Production: use the existing PrismaClient instance with PostgreSQL adapter
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+  // Server-side: use PrismaClient with PostgreSQL adapter
+  // Client-side: use PrismaClient without adapter (will not actually connect)
+  if (isServer) {
+    // Dynamic import to avoid bundling pg for client
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { PrismaPg } = require("@prisma/adapter-pg");
+    const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 
-  prismaInstance =
-    globalForPrisma.prisma ??
-    new PrismaClient({
-      adapter,
-      log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
-    });
+    prismaInstance =
+      globalForPrisma.prisma ??
+      new PrismaClient({
+        adapter,
+        log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
+      });
+  } else {
+    // Client-side stub - PrismaClient won't be used in client components anyway
+    // but we need to return something that satisfies TypeScript
+    prismaInstance =
+      globalForPrisma.prisma ??
+      new PrismaClient({
+        log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
+      });
+  }
 
   if (process.env.NODE_ENV !== "production") {
     globalForPrisma.prisma = prismaInstance;
